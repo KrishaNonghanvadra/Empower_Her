@@ -13,5 +13,7 @@ namespace Empower_Her_1
 
     public partial class Testimonials
     {
+        protected global::System.Web.UI.WebControls.Panel pnlNoTestimonials;
+        protected global::System.Web.UI.WebControls.Repeater rptTestimonials;
     }
 }

@@ -44,92 +44,9 @@
         <!-- ================= FINANCIAL CATEGORIES ================= -->
 
         <div class="financial-categories">
-
-
-            <!-- Savings -->
-
-            <div class="financial-card savings-card">
-
-                <div class="financial-icon">
-                    🐷
-                </div>
-
-                <h3>
-                    Savings
-                </h3>
-
-                <p>
-                    Learn to solve<br />
-                    money for your<br />
-                    future
-                </p>
-
-            </div>
-
-
-            <!-- Banking -->
-
-            <div class="financial-card banking-card">
-
-                <div class="financial-icon">
-                    🏦
-                </div>
-
-                <h3>
-                    Banking
-                </h3>
-
-                <p>
-                    Understand<br />
-                    banking services<br />
-                    and accounts.
-                </p>
-
-            </div>
-
-
-            <!-- Investments -->
-
-            <div class="financial-card investment-card">
-
-                <div class="financial-icon">
-                    💹
-                </div>
-
-                <h3>
-                    Investments
-                </h3>
-
-                <p>
-                    Grow your money<br />
-                    with smart<br />
-                    investments.
-                </p>
-
-            </div>
-
-
-            <!-- Insurance -->
-
-            <div class="financial-card insurance-card">
-
-                <div class="financial-icon">
-                    🛡
-                </div>
-
-                <h3>
-                    Insurance
-                </h3>
-
-                <p>
-                    Protect yourself<br />
-                    and your family<br />
-                    with insurance.
-                </p>
-
-            </div>
-
-
+            <asp:Repeater ID="rptTopics" runat="server">
+                <ItemTemplate><div class="financial-card savings-card"><div class="financial-icon">💡</div><h3><%#: Eval("TopicTitle") %></h3><p><%#: Eval("Category") %></p><p><%#: Eval("Content") %></p></div></ItemTemplate>
+            </asp:Repeater>
         </div>
 
 
@@ -143,67 +60,15 @@
 
 
             <div class="recommended-grid">
-
-
-                <!-- Course 1 -->
-
-                <div class="recommended-card">
-
-                    <div class="recommended-image">
-
-                        <img
-                            src="../User_Images/user_financial1.png"
-                            alt="How to Save Money Daily" />
-
-                    </div>
-
-
-                    <div class="recommended-info">
-
-                        <h3>
-                            How to Save Money Daily
-                        </h3>
-
-                        <p>
-                            5 Lessons
-                        </p>
-
-                    </div>
-
-                </div>
-
-
-                <!-- Course 2 -->
-
-                <div class="recommended-card">
-
-                    <div class="recommended-image">
-
-                        <img
-                            src="../User_Images/user_financial2.png"
-                            alt="Understanding Bank Accounts" />
-
-                    </div>
-
-
-                    <div class="recommended-info">
-
-                        <h3>
-                            Understanding Bank Accounts
-                        </h3>
-
-                        <p>
-                            4 Lessons
-                        </p>
-
-                    </div>
-
-                </div>
+                <asp:Repeater ID="rptCourses" runat="server">
+                    <ItemTemplate><div class="recommended-card"><div class="recommended-info"><h3><%#: Eval("CourseTitle") %></h3><p><%#: Eval("LessonCount") %> Lessons</p></div></div></ItemTemplate>
+                </asp:Repeater>
 
 
             </div>
 
         </div>
+        <asp:Label ID="lblFinancialMessage" runat="server" EnableViewState="false" />
 
 
     </div>

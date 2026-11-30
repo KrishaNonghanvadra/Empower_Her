@@ -86,6 +86,13 @@
 }
 
 /* Product table */
+.product-thumb {
+    width: 64px;
+    height: 56px;
+    object-fit: cover;
+    border-radius: 6px;
+}
+
 .product-table {
     width: 100%;
     border-collapse: separate;
@@ -129,26 +136,35 @@
 /* View, Edit and Delete */
 .action-btn {
     display: inline-block;
-    margin: 0 6px;
-    font-size: 17px;
+    margin: 2px 4px 2px 0;
+    padding: 7px 12px;
+    border: 0;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
     text-decoration: none;
     cursor: pointer;
+    white-space: nowrap;
 }
 
 .view-btn {
-    color: #050505;
+    background: #edf0f3;
+    color: #333;
 }
 
 .edit-btn {
+    background: #e8f4fd;
     color: #1671b8;
 }
 
 .delete-btn {
-    color: #f34c61;
+    background: #fdecea;
+    color: #c0392b;
 }
 
 .action-btn:hover {
-    opacity: .7;
+    opacity: .82;
 }
 
 /* Popup overlay */
@@ -206,6 +222,23 @@
     color: #222;
     font-size: 14px;
     outline: none;
+}
+
+.product-image-preview {
+    display: block;
+    width: 120px;
+    height: 100px;
+    margin: 0 0 10px;
+    object-fit: cover;
+    border-radius: 8px;
+    background: #f2f2f2;
+}
+
+.image-help {
+    display: block;
+    margin-top: 6px;
+    color: #666;
+    line-height: 1.4;
 }
 
 .validation-summary,

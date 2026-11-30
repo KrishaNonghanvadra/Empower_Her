@@ -1,4 +1,4 @@
-﻿/* =========================================
+/* =========================================
    ADD PRODUCT PAGE
 ========================================= */
 
@@ -88,6 +88,14 @@
     display: block;
     margin-bottom: 18px;
     color: #16a34a;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.error-message {
+    display: block;
+    margin-bottom: 18px;
+    color: #c0392b;
     font-size: 14px;
     font-weight: 600;
 }

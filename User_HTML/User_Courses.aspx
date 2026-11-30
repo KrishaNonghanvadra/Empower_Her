@@ -49,9 +49,7 @@
                 ⌕
             </span>
 
-            <input
-                type="text"
-                placeholder="Search courses....." />
+            <asp:TextBox ID="txtSearch" runat="server" placeholder="Search courses....." AutoPostBack="true" OnTextChanged="txtSearch_TextChanged" />
 
         </div>
 
@@ -62,201 +60,24 @@
 
 
             <div class="courses-grid">
-
-
-                <!-- COURSE 1 -->
-
-                <div class="course-card">
-
-                    <img
-                        src="../User_Images/courses_image1.jpg.png"
-                        alt="Computer Skills" />
-
-                    <div class="course-info">
-
-                        <h3>
-                            Computer skills
-                        </h3>
-
-                        <p class="youtube-title">
-                            Youtube link:
-                        </p>
-
-                        <a href="#"
-                           class="youtube-link">
-
-                            https://youtu.be/m2T
-                            yhaFIOY?si=M_q2N
-                            RaWZvxkbBw
-
-                        </a>
-
-                    </div>
-
-                </div>
-
-
-                <!-- COURSE 2 -->
-
-                <div class="course-card">
-
-                    <img
-                        src="../User_Images/user_cources2.jpg.png"
-                        alt="Handcraft Tutorial" />
-
-                    <div class="course-info">
-
-                        <h3>
-                            handcraft 
-                        </h3>
-
-                        <p class="youtube-title">
-                            Youtube link:
-                        </p>
-
-                        <a href="#"
-                           class="youtube-link">
-
-                            https://youtu.be/m2T
-                            yhaFIOY?si=M_q2N
-                            RaWZvxkbBw
-
-                        </a>
-
-                    </div>
-
-                </div>
-
-
-                <!-- COURSE 3 -->
-
-                <div class="course-card">
-
-                    <img
-                        src="../User_Images/user_cources3.jpg.png"
-                        alt="Computer Skills" />
-
-                    <div class="course-info">
-
-                        <h3>
-                            Candle Making 
-                        </h3>
-
-                        <p class="youtube-title">
-                            Youtube link:
-                        </p>
-
-                        <a href="#"
-                           class="youtube-link">
-
-                            https://youtu.be/m2T
-                            yhaFIOY?si=M_q2N
-                            RaWZvxkbBw
-
-                        </a>
-
-                    </div>
-
-                </div>
-
-
-                <!-- COURSE 4 -->
-
-                <div class="course-card">
-
-                    <img
-                        src="../User_Images/user_cources4.jpg.png"
-                        alt="Computer Skills" />
-
-                    <div class="course-info">
-
-                        <h3>
-                            Wall Hangings
-                        </h3>
-
-                        <p class="youtube-title">
-                            Youtube link:
-                        </p>
-
-                        <a href="#"
-                           class="youtube-link">
-
-                            https://youtu.be/m2T
-                            yhaFIOY?si=M_q2N
-                            RaWZvxkbBw
-
-                        </a>
-
-                    </div>
-
-                </div>
-
-
-                <!-- COURSE 5 -->
-
-                <div class="course-card">
-
-                    <img
-                        src="../User_Images/user_cources5.jpg.png"
-                        alt="Computer Skills" />
-
-                    <div class="course-info">
-
-                        <h3>
-                            Embroidery Craft
-                        </h3>
-
-                        <p class="youtube-title">
-                            Youtube link:
-                        </p>
-
-                        <a href="#"
-                           class="youtube-link">
-
-                            https://youtu.be/m2T
-                            yhaFIOY?si=M_q2N
-                            RaWZvxkbBw
-
-                        </a>
-
-                    </div>
-
-                </div>
-
-
-                <!-- COURSE 6 -->
-
-                <div class="course-card">
-
-                    <img
-                        src="../User_Images/user_cources6.jpg.png"
-                        alt="Computer Skills" />
-
-                    <div class="course-info">
-
-                        <h3>
-                            Online Sell skills
-                        </h3>
-
-                        <p class="youtube-title">
-                            Youtube link:
-                        </p>
-
-                        <a href="#"
-                           class="youtube-link">
-
-                            https://youtu.be/m2T
-                            yhaFIOY?si=M_q2N
-                            RaWZvxkbBw
-
-                        </a>
-
-                    </div>
-
-                </div>
+                <asp:Repeater ID="rptCourses" runat="server" OnItemCommand="rptCourses_ItemCommand">
+                    <ItemTemplate>
+                        <div class="course-card">
+                            <img src='<%# ResolveUrl(Eval("ThumbnailUrl").ToString()) %>' alt="Course" />
+                            <div class="course-info">
+                                <h3><%#: Eval("CourseTitle") %></h3>
+                                <p><%#: Eval("Category") %></p>
+                                <p><%#: Eval("Description") %></p>
+                                <asp:HyperLink ID="lnkLesson" runat="server" CssClass="youtube-link" NavigateUrl='<%# Eval("VideoUrl") %>' Text="Open course" Target="_blank" />
+                                <asp:Button ID="btnEnroll" runat="server" Text="Enroll" CommandName="Enroll" CommandArgument='<%# Eval("CourseId") %>' />
+                            </div>
+                        </div>
+                    </ItemTemplate>
+                </asp:Repeater>
 
 
             </div>
+            <asp:Label ID="lblCourseMessage" runat="server" EnableViewState="false" />
 
 
         </div>

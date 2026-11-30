@@ -13,5 +13,8 @@ namespace Empower_Her_1.User_HTML
 
     public partial class User_Financial_Literacy
     {
+        protected global::System.Web.UI.WebControls.Repeater rptTopics;
+        protected global::System.Web.UI.WebControls.Repeater rptCourses;
+        protected global::System.Web.UI.WebControls.Label lblFinancialMessage;
     }
 }

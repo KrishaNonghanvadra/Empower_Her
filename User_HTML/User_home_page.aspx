@@ -34,7 +34,7 @@
 
             <div class="welcome-text">
 
-                <h2>Welcome back, krisha!</h2>
+                <h2>Welcome back, <asp:Literal ID="litUserName" runat="server" /></h2>
 
                 <p>
                     Keep learning keep growing and<br />
@@ -65,7 +65,7 @@
                 <h3>My Learning</h3>
 
                 <div class="stat-number">
-                    5
+                    <asp:Literal ID="litEnrollments" runat="server" />
                 </div>
 
                 <p>Courses Enrolled</p>
@@ -78,7 +78,7 @@
                 <h3>Products</h3>
 
                 <div class="stat-number">
-                    6
+                    <asp:Literal ID="litProducts" runat="server" />
                 </div>
 
                 <p>Products Listed</p>
@@ -91,7 +91,7 @@
                 <h3>Schemes</h3>
 
                 <div class="stat-number">
-                    4
+                    <asp:Literal ID="litSchemes" runat="server" />
                 </div>
 
                 <p>Schemes Available</p>
@@ -104,7 +104,7 @@
                 <h3>Courses</h3>
 
                 <div class="stat-number">
-                    6
+                    <asp:Literal ID="litCourses" runat="server" />
                 </div>
 
                 <p>Courses Available</p>
@@ -130,11 +130,10 @@
 
                     <div class="learning-info">
 
-                        <h3>Embroidery Basics</h3>
+                        <h3><asp:Literal ID="litLatestCourse" runat="server" /></h3>
 
                         <p>
-                            Learn beautiful embroidery<br />
-                            Step by step
+                            <asp:Literal ID="litLatestCourseDescription" runat="server" />
                         </p>
 
 <a href="User_Courses.aspx" class="continue-btn">
@@ -155,50 +154,16 @@
 
                     <h2>Recent Notifications</h2>
 
-                    <a href="#">
+                    <a href="User_Notifications.aspx">
                         View All
                     </a>
 
                 </div>
 
 
-                <div class="notification-item">
-
-                    <p>
-                        New scheme “PM Mudra Loan” added
-                    </p>
-
-                    <small>
-                        2 hours ago
-                    </small>
-
-                </div>
-
-
-                <div class="notification-item">
-
-                    <p>
-                        Your product “Handmade Bag” is approved
-                    </p>
-
-                    <small>
-                        1 day ago
-                    </small>
-
-                </div>
-
-
-                <div class="notification-item">
-
-                    <p>
-                        New course “Digital Marketing Basics” added
-                    </p>
-
-                    <small>
-                        2 days ago
-                    </small>
-
-                </div>
+                <asp:Repeater ID="rptRecentNotifications" runat="server">
+                    <ItemTemplate><div class="notification-item"><p><%#: Eval("Message") %></p><small><%#: Eval("CreatedOn", "{0:dd MMM yyyy}") %></small></div></ItemTemplate>
+                </asp:Repeater>
 
             </div>
 

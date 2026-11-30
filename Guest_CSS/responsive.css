@@ -1,0 +1,104 @@
+/* Shared responsive rules for the guest-facing pages. */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html,
+body,
+form#form1 {
+    width: 100%;
+    min-width: 320px;
+    margin: 0;
+}
+
+img,
+input,
+select,
+textarea,
+video,
+iframe {
+    max-width: 100%;
+}
+
+main {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 760px) {
+    .navbar {
+        height: auto;
+        min-height: 66px;
+        padding: 10px 16px;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .logo span {
+        font-size: 22px;
+    }
+
+    .nav-links {
+        width: 100%;
+        justify-content: flex-start;
+        flex-wrap: wrap;
+        gap: 8px 16px;
+        padding: 4px 0;
+    }
+
+    .nav-links a {
+        min-height: 32px;
+        display: inline-flex;
+        align-items: center;
+    }
+
+    .nav-links .login-btn,
+    .nav-links .register-btn {
+        min-height: 34px;
+    }
+
+    .footer-content {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 28px 22px;
+        padding: 34px 24px;
+    }
+
+    .footer-brand {
+        max-width: none;
+    }
+}
+
+@media (max-width: 520px) {
+    .navbar {
+        padding: 10px 14px;
+    }
+
+    .logo img {
+        width: 36px;
+        height: 36px;
+    }
+
+    .logo span {
+        font-size: 20px;
+    }
+
+    .nav-links {
+        gap: 5px 12px;
+    }
+
+    .nav-links a {
+        font-size: 12px;
+    }
+
+    .footer-content {
+        grid-template-columns: 1fr;
+        gap: 24px;
+        padding: 30px 20px;
+    }
+
+    .footer-bottom {
+        padding: 14px 12px;
+    }
+}

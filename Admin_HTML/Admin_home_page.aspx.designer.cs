@@ -13,5 +13,12 @@ namespace Empower_Her_1.Admin_HTML
 
     public partial class Admin_home_page
     {
+        protected global::System.Web.UI.WebControls.Literal litUsers;
+        protected global::System.Web.UI.WebControls.Literal litProducts;
+        protected global::System.Web.UI.WebControls.Literal litSchemes;
+        protected global::System.Web.UI.WebControls.Literal litCourses;
+        protected global::System.Web.UI.WebControls.Literal litTopics;
+        protected global::System.Web.UI.WebControls.Literal litNotifications;
+        protected global::System.Web.UI.WebControls.Literal litTestimonials;
     }
 }

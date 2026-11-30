@@ -181,11 +181,17 @@
             </div>
 
             <div class="form-field">
+                <label for="<%= txtInitialPassword.ClientID %>">Password (required for new users)</label>
+                <asp:TextBox ID="txtInitialPassword" runat="server" CssClass="form-input" TextMode="Password" MaxLength="100" />
+            </div>
+
+            <div class="form-field">
                 <label for="<%= ddlStatus.ClientID %>">Status</label>
                 <asp:DropDownList ID="ddlStatus" runat="server"
                     CssClass="form-input">
                     <asp:ListItem Text="Active" Value="Active" />
                     <asp:ListItem Text="Inactive" Value="Inactive" />
+                    <asp:ListItem Text="Blocked" Value="Blocked" />
                 </asp:DropDownList>
             </div>
 

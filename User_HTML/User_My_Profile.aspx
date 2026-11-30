@@ -62,21 +62,13 @@
 
                 <div class="profile-info">
 
-                    <h3>
-                        Krisha Patel
-                    </h3>
+                    <h3><asp:Literal ID="litName" runat="server" /></h3>
 
-                    <p>
-                        krisha123@gmail.com
-                    </p>
+                    <p><asp:Literal ID="litEmail" runat="server" /></p>
 
-                    <p>
-                        +91 8888887771
-                    </p>
+                    <p><asp:Literal ID="litMobile" runat="server" /></p>
 
-                    <p>
-                        Botad, Gujarat
-                    </p>
+                    <p><asp:Literal ID="litLocation" runat="server" /></p>
 
                 </div>
 
@@ -115,13 +107,7 @@
                         About Me
                     </h2>
 
-                    <p>
-                        I love learning new skills and creating handmade products.
-                    </p>
-
-                    <p>
-                        I aim to become a successful entrepreneur and help other women.
-                    </p>
+                    <p><asp:Literal ID="litAbout" runat="server" /></p>
 
                 </div>
 
@@ -134,9 +120,7 @@
                         Joined On
                     </h3>
 
-                    <p>
-                        15 March 2026
-                    </p>
+                    <p><asp:Literal ID="litJoined" runat="server" /></p>
 
                 </div>
 

@@ -13,5 +13,7 @@ namespace Empower_Her_1.User_HTML
 
     public partial class User_Notifications
     {
+        protected global::System.Web.UI.WebControls.Repeater rptNotifications;
+        protected global::System.Web.UI.WebControls.Label lblNotificationsMessage;
     }
 }

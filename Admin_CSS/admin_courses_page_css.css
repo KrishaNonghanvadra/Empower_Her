@@ -194,9 +194,81 @@
     color: #f0445e;
 }
 
-    .delete-course:hover {
-        color: #d7193f;
-    }
+.delete-course:hover {
+    color: #d7193f;
+}
+
+/* Add/edit course dialog */
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    box-sizing: border-box;
+    background: rgba(22, 18, 32, .58);
+}
+
+.modal-card {
+    width: min(560px, 100%);
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 28px;
+    border-radius: 14px;
+    background: #fff;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, .24);
+}
+
+.modal-card h3 {
+    margin: 0 0 20px;
+    color: #251b2b;
+    font-size: 22px;
+}
+
+.modal-card label {
+    display: block;
+    margin: 12px 0 6px;
+    color: #3c3542;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.modal-input {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 11px 12px;
+    border: 1px solid #d8d2dd;
+    border-radius: 7px;
+    font: inherit;
+}
+
+.modal-card textarea.modal-input {
+    resize: vertical;
+}
+
+.modal-card span[id$="FormMessage"] {
+    display: block;
+    margin: 12px 0;
+    color: #b42318;
+}
+
+.modal-card input[type="submit"] {
+    margin: 18px 8px 0 0;
+    padding: 10px 16px;
+    border: 0;
+    border-radius: 7px;
+    color: #fff;
+    background: #e91667;
+    cursor: pointer;
+}
+
+.modal-card input[id$="btnCancelCourse"] {
+    color: #453b49;
+    background: #eeeaf1;
+}
 
 
 /* =========================================

@@ -1,4 +1,4 @@
-﻿<%@ Page
+<%@ Page
     Language="C#"
     AutoEventWireup="true"
     CodeBehind="User_Add_Product.aspx.cs"
@@ -30,10 +30,14 @@
         <div class="page-header">
 
             <div>
-                <h1>Add New Product</h1>
+                <h1>
+                    <asp:Label ID="lblPageTitle" runat="server"
+                        Text="Add New Product" />
+                </h1>
 
                 <p>
-                    Add your handmade product and showcase it to the world.
+                    <asp:Label ID="lblPageSubtitle" runat="server"
+                        Text="Add your handmade product and showcase it to the world." />
                 </p>
             </div>
 
@@ -55,12 +59,18 @@
             </p>
 
 
-            <!-- SUCCESS MESSAGE -->
+            <!-- STATUS MESSAGES -->
 
             <asp:Label
                 ID="lblSuccessMessage"
                 runat="server"
                 CssClass="success-message">
+            </asp:Label>
+
+            <asp:Label
+                ID="lblErrorMessage"
+                runat="server"
+                CssClass="error-message">
             </asp:Label>
 
 

@@ -79,6 +79,11 @@
         transition: 0.2s;
     }
 
+    .footer-section span {
+        color: #ffffff;
+        font-size: 13px;
+    }
+
         .footer-section a:hover {
             color: #ff4f87;
         }

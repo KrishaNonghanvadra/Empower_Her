@@ -34,118 +34,24 @@
         </div>
 
 
+        <asp:Panel ID="pnlNoTestimonials" runat="server"
+            CssClass="no-testimonials" Visible="false">
+            No approved testimonials are available yet. Check back soon.
+        </asp:Panel>
+
         <!-- Testimonials Cards -->
         <div class="testimonials-grid">
-
-
-            <!-- Testimonial 1 -->
-            <div class="testimonial-card">
-
-                <div class="quote-mark">
-                    “
-                </div>
-
-                <p class="testimonial-text">
-                    EmpowerHer helped me learn digital marketing
-                    and grow my handmade business. Now I can earn
-                    from home and support my family.
-                </p>
-
-                <div class="testimonial-user">
-
-                    <img src="images/icon-park_women.png"
-                      alt="Skill Learning"
-                         class="feature-icon" />
-
-                    <div class="user-info">
-
-                        <h3>Priya Sharma</h3>
-
-                        <p>Gujarat</p>
-
+            <asp:Repeater ID="rptTestimonials" runat="server">
+                <ItemTemplate>
+                    <div class="testimonial-card"><div class="quote-mark">“</div>
+                        <p class="testimonial-text"><%#: Eval("Feedback") %></p>
+                        <div class="testimonial-user"><img src="images/icon-park_women.png" alt="Community member" class="feature-icon" />
+                            <div class="user-info"><h3><%#: Eval("DisplayName") %></h3><p><%#: Eval("Location") %></p></div>
+                        </div>
+                        <div class="stars"><%#: Eval("Stars") %></div>
                     </div>
-
-                </div>
-
-                <div class="stars">
-                    ★ ★ ★ ★ ★
-                </div>
-
-            </div>
-
-
-            <!-- Testimonial 2 -->
-            <div class="testimonial-card">
-
-                <div class="quote-mark">
-                    “
-                </div>
-
-                <p class="testimonial-text">
-                    Through the courses, I gained confidence
-                    and started my own embroidery business.
-                    Thank you EmpowerHer!
-                </p>
-
-                <div class="testimonial-user">
-
-                    <img src="images/icon-park_women.png"
-                      alt="Skill Learning"
-                         class="feature-icon" />
-
-                    <div class="user-info">
-
-                        <h3>Santa Devi</h3>
-
-                        <p>Rajasthan</p>
-
-                    </div>
-
-                </div>
-
-                <div class="stars">
-                    ★ ★ ★ ★ 
-                </div>
-
-            </div>
-
-
-            <!-- Testimonial 3 -->
-            <div class="testimonial-card">
-
-                <div class="quote-mark">
-                    “
-                </div>
-
-                <p class="testimonial-text">
-                    I got information about a government loan
-                    scheme and started my small food business.
-                    EmpowerHer is really changing lives.
-                </p>
-
-                <div class="testimonial-user">
-
-                    <img src="images/icon-park_women.png"
-                      alt="Skill Learning"
-                         class="feature-icon" />
-
-                    <div class="user-info">
-
-                        <h3>Kavya Vekariya</h3>
-
-                        <p>Madhya Pradesh</p>
-
-                    </div>
-
-                </div>
-
-                <div class="stars">
-                    ★ ★ ★ ★ 
-                </div>
-
-            </div>
-
-
+                </ItemTemplate>
+            </asp:Repeater>
         </div>
 
     </section>

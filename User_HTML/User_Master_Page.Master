@@ -13,7 +13,7 @@
     <title>EmpowerHer</title>
 
 
-    <link href="<%= ResolveUrl("~/User_CSS/User_Master_Page1.css") %>"
+    <link href="<%= ResolveUrl("~/User_CSS/User_Master_Page1.css?v=responsive1") %>"
          rel="stylesheet" />
 
     <!-- Page-specific CSS -->
@@ -27,7 +27,7 @@
 
 <body>
 
-<form id="form1" runat="server">
+<form id="form1" runat="server" enctype="multipart/form-data">
     
     <!-- =========================================
          HEADER
@@ -60,9 +60,8 @@
 
                 🔔
 
-                <span class="notification-badge">
-                    3
-                </span>
+                <asp:Label ID="lblUnreadNotificationCount" runat="server"
+                    CssClass="notification-badge" />
 
             </a>
 
@@ -72,11 +71,11 @@
             <div class="profile">
 
                 <div class="profile-img">
-                    K
+                    <asp:Label ID="lblHeaderInitial" runat="server" />
                 </div>
 
                 <span class="profile-name">
-                    krisha Patel
+                    <asp:Label ID="lblHeaderUserName" runat="server" />
                 </span>
 
             </div>
@@ -225,7 +224,7 @@
 
         <!-- Logout -->
 
-<a href="../Guest_HTML/Login.aspx" class="sidebar-link logout-link">
+<a href="../Guest_HTML/Logout.aspx" class="sidebar-link logout-link">
 
             <span class="sidebar-icon">
                 ⇥

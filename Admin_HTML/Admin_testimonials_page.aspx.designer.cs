@@ -14,6 +14,20 @@ namespace Empower_Her_1.Admin_HTML
     public partial class Admin_testimonials_page
     {
 
+        protected global::System.Web.UI.WebControls.Button btnAddTestimonial;
+        protected global::System.Web.UI.WebControls.Label lblTestimonialMessage;
+        protected global::System.Web.UI.WebControls.Panel pnlTestimonialForm;
+        protected global::System.Web.UI.WebControls.Label lblTestimonialFormTitle;
+        protected global::System.Web.UI.WebControls.HiddenField hfTestimonialId;
+        protected global::System.Web.UI.WebControls.TextBox txtDisplayName;
+        protected global::System.Web.UI.WebControls.TextBox txtLocation;
+        protected global::System.Web.UI.WebControls.TextBox txtFeedback;
+        protected global::System.Web.UI.WebControls.DropDownList ddlRating;
+        protected global::System.Web.UI.WebControls.DropDownList ddlTestimonialStatus;
+        protected global::System.Web.UI.WebControls.Label lblTestimonialFormError;
+        protected global::System.Web.UI.WebControls.Button btnSaveTestimonial;
+        protected global::System.Web.UI.WebControls.Button btnCancelTestimonial;
+
         /// <summary>
         /// txtSearch control.
         /// </summary>

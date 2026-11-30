@@ -1,7 +1,7 @@
-﻿
+using Empower_Her_1.Database;
 using System;
-using System.Collections.Generic;
-using System.Linq;
+using System.Data;
+using System.Data.SqlClient;
 using System.Web.UI;
 using System.Web.UI.WebControls;
 
@@ -9,248 +9,89 @@ namespace Empower_Her_1.Admin_HTML
 {
     public partial class Admin_government_schemes_page : Page
     {
-        [Serializable]
-        public class Scheme
-        {
-            public int Id { get; set; }
-            public string SchemeName { get; set; }
-            public string Category { get; set; }
-            public string Description { get; set; }
-            public string Status { get; set; }
-        }
-
-        private List<Scheme> Schemes
-        {
-            get
-            {
-                if (Session["GovernmentSchemes"] == null)
-                {
-                    Session["GovernmentSchemes"] = new List<Scheme>
-                    {
-                        new Scheme
-                        {
-                            Id = 1,
-                            SchemeName = "PM Mudra Loan",
-                            Category = "Loan Schemes",
-                            Description = "Financial assistance for eligible small businesses.",
-                            Status = "Active"
-                        },
-                        new Scheme
-                        {
-                            Id = 2,
-                            SchemeName = "Stand-Up India",
-                            Category = "Business Support",
-                            Description = "Support for eligible entrepreneurs starting businesses.",
-                            Status = "Active"
-                        },
-                        new Scheme
-                        {
-                            Id = 3,
-                            SchemeName = "Skill India",
-                            Category = "Education",
-                            Description = "Training opportunities to develop vocational skills.",
-                            Status = "Active"
-                        },
-                        new Scheme
-                        {
-                            Id = 4,
-                            SchemeName = "Startup India",
-                            Category = "Employment",
-                            Description = "Initiatives supporting eligible startups and entrepreneurs.",
-                            Status = "Inactive"
-                        }
-                    };
-                }
-
-                return (List<Scheme>)Session["GovernmentSchemes"];
-            }
-            set
-            {
-                Session["GovernmentSchemes"] = value;
-            }
-        }
-
-        protected void Page_Load(object sender, EventArgs e)
-        {
-            if (!IsPostBack)
-            {
-                BindSchemes();
-            }
-        }
+        protected void Page_Load(object sender, EventArgs e) { if (!IsPostBack) BindSchemes(); }
 
         private void BindSchemes()
         {
-            string search = txtSearch.Text.Trim().ToLowerInvariant();
-
-            var filtered = Schemes
-                .Where(s =>
-                    s.SchemeName.ToLowerInvariant().Contains(search) ||
-                    s.Category.ToLowerInvariant().Contains(search) ||
-                    s.Status.ToLowerInvariant().Contains(search))
-                .ToList();
-
-            gvSchemes.DataSource = filtered;
-            gvSchemes.DataBind();
+            using (SqlConnection con = DBConnection.GetConnection())
+            using (SqlCommand cmd = new SqlCommand(@"SELECT SchemeId Id,SchemeName,ISNULL(Category,'') Category,Status
+                FROM GovernmentSchemes WHERE SchemeName LIKE @Search OR ISNULL(Category,'') LIKE @Search OR Status LIKE @Search
+                ORDER BY CreatedOn DESC", con))
+            {
+                cmd.Parameters.Add("@Search", SqlDbType.NVarChar, 400).Value = "%" + txtSearch.Text.Trim() + "%";
+                using (SqlDataAdapter da = new SqlDataAdapter(cmd)) { DataTable t = new DataTable(); da.Fill(t); gvSchemes.DataSource = t; gvSchemes.DataBind(); }
+            }
         }
 
-        protected void txtSearch_TextChanged(object sender, EventArgs e)
-        {
-            BindSchemes();
-        }
-
-        protected void btnAddScheme_Click(object sender, EventArgs e)
-        {
-            ClearForm();
-            lblModalTitle.Text = "Add Government Scheme";
-            btnSaveScheme.Text = "Add Scheme";
-            SetReadOnly(false);
-            pnlSchemeModal.Visible = true;
-        }
+        protected void txtSearch_TextChanged(object sender, EventArgs e) { BindSchemes(); }
+        protected void btnAddScheme_Click(object sender, EventArgs e) { ClearForm(); lblModalTitle.Text = "Add Government Scheme"; btnSaveScheme.Text = "Add Scheme"; SetReadOnly(false); pnlSchemeModal.Visible = true; }
 
         protected void gvSchemes_RowCommand(object sender, GridViewCommandEventArgs e)
         {
-            if (!int.TryParse(Convert.ToString(e.CommandArgument), out int id))
-                return;
-
-            Scheme scheme = Schemes.FirstOrDefault(s => s.Id == id);
-
-            if (scheme == null)
+            int id; if (!int.TryParse(Convert.ToString(e.CommandArgument), out id)) return;
+            if (e.CommandName == "DeleteScheme")
             {
-                lblMessage.Text = "Scheme not found.";
-                BindSchemes();
-                return;
+                try
+                {
+                    using (SqlConnection con = DBConnection.GetConnection())
+                    using (SqlCommand cmd = new SqlCommand("DELETE FROM GovernmentSchemes WHERE SchemeId=@Id", con))
+                    { cmd.Parameters.Add("@Id", SqlDbType.Int).Value = id; con.Open(); cmd.ExecuteNonQuery(); }
+                    lblMessage.Text = "Scheme deleted.";
+                }
+                catch (SqlException ex) { lblMessage.Text = ex.Number == 547 ? "This scheme has applications and cannot be deleted." : "Unable to delete the scheme."; }
+                BindSchemes(); return;
             }
+            LoadScheme(id);
+            if (e.CommandName == "ViewScheme") { lblModalTitle.Text = "View Government Scheme"; btnSaveScheme.Visible = false; SetReadOnly(true); }
+            else if (e.CommandName == "EditScheme") { lblModalTitle.Text = "Edit Government Scheme"; btnSaveScheme.Text = "Update Scheme"; btnSaveScheme.Visible = true; SetReadOnly(false); }
+            pnlSchemeModal.Visible = true;
+        }
 
-            if (e.CommandName == "ViewScheme")
+        private void LoadScheme(int id)
+        {
+            using (SqlConnection con = DBConnection.GetConnection())
+            using (SqlCommand cmd = new SqlCommand("SELECT SchemeId,SchemeName,Category,Description,Status FROM GovernmentSchemes WHERE SchemeId=@Id", con))
             {
-                FillForm(scheme);
-                lblModalTitle.Text = "View Government Scheme";
-                btnSaveScheme.Visible = false;
-                SetReadOnly(true);
-                pnlSchemeModal.Visible = true;
-            }
-            else if (e.CommandName == "EditScheme")
-            {
-                FillForm(scheme);
-                lblModalTitle.Text = "Edit Government Scheme";
-                btnSaveScheme.Text = "Update Scheme";
-                btnSaveScheme.Visible = true;
-                SetReadOnly(false);
-                pnlSchemeModal.Visible = true;
-            }
-            else if (e.CommandName == "DeleteScheme")
-            {
-                Schemes.Remove(scheme);
-                lblMessage.Text = "Government scheme deleted successfully.";
-                BindSchemes();
+                cmd.Parameters.Add("@Id", SqlDbType.Int).Value = id; con.Open(); using (SqlDataReader r = cmd.ExecuteReader())
+                {
+                    if (!r.Read()) { lblMessage.Text = "Scheme not found."; return; }
+                    hfSchemeId.Value = id.ToString(); txtSchemeName.Text = Convert.ToString(r["SchemeName"]);
+                    string category = Convert.ToString(r["Category"]);
+                    if (ddlCategory.Items.FindByValue(category) == null) ddlCategory.Items.Add(new ListItem(category, category));
+                    ddlCategory.SelectedValue = category; txtDescription.Text = Convert.ToString(r["Description"]); ddlStatus.SelectedValue = Convert.ToString(r["Status"]);
+                }
             }
         }
 
         protected void btnSaveScheme_Click(object sender, EventArgs e)
         {
-            Page.Validate("SchemeForm");
-
-            if (!Page.IsValid)
+            Page.Validate("SchemeForm"); if (!Page.IsValid) { pnlSchemeModal.Visible = true; return; }
+            try
             {
-                pnlSchemeModal.Visible = true;
-                return;
-            }
-
-            string name = txtSchemeName.Text.Trim();
-            string category = ddlCategory.SelectedValue;
-            string description = txtDescription.Text.Trim();
-            string status = ddlStatus.SelectedValue;
-
-            if (name.Length < 3)
-            {
-                lblFormMessage.Text = "Scheme name must contain at least 3 characters.";
-                pnlSchemeModal.Visible = true;
-                return;
-            }
-
-            if (description.Length < 10)
-            {
-                lblFormMessage.Text = "Description must contain at least 10 characters.";
-                pnlSchemeModal.Visible = true;
-                return;
-            }
-
-            int id;
-            if (int.TryParse(hfSchemeId.Value, out id))
-            {
-                Scheme existing = Schemes.FirstOrDefault(s => s.Id == id);
-
-                if (existing == null)
+                using (SqlConnection con = DBConnection.GetConnection())
+                using (SqlCommand cmd = new SqlCommand())
                 {
-                    lblFormMessage.Text = "Scheme not found. Please close and try again.";
-                    pnlSchemeModal.Visible = true;
-                    return;
+                    cmd.Connection = con; con.Open();
+                    int id;
+                    if (int.TryParse(hfSchemeId.Value, out id))
+                    {
+                        cmd.CommandText = "UPDATE GovernmentSchemes SET SchemeName=@Name,Category=@Category,Description=@Description,Status=@Status WHERE SchemeId=@Id";
+                        cmd.Parameters.Add("@Id", SqlDbType.Int).Value = id;
+                    }
+                    else cmd.CommandText = "INSERT INTO GovernmentSchemes(SchemeName,Category,Description,Status) VALUES(@Name,@Category,@Description,@Status)";
+                    cmd.Parameters.Add("@Name", SqlDbType.NVarChar, 200).Value = txtSchemeName.Text.Trim();
+                    cmd.Parameters.Add("@Category", SqlDbType.NVarChar, 100).Value = ddlCategory.SelectedValue;
+                    cmd.Parameters.Add("@Description", SqlDbType.NVarChar, -1).Value = txtDescription.Text.Trim();
+                    cmd.Parameters.Add("@Status", SqlDbType.NVarChar, 20).Value = ddlStatus.SelectedValue;
+                    cmd.ExecuteNonQuery();
                 }
-
-                existing.SchemeName = name;
-                existing.Category = category;
-                existing.Description = description;
-                existing.Status = status;
-
-                lblMessage.Text = "Government scheme updated successfully.";
+                pnlSchemeModal.Visible = false; lblMessage.Text = "Scheme saved."; BindSchemes();
             }
-            else
-            {
-                int nextId = Schemes.Count == 0 ? 1 : Schemes.Max(s => s.Id) + 1;
-
-                Schemes.Add(new Scheme
-                {
-                    Id = nextId,
-                    SchemeName = name,
-                    Category = category,
-                    Description = description,
-                    Status = status
-                });
-
-                lblMessage.Text = "Government scheme added successfully.";
-            }
-
-            pnlSchemeModal.Visible = false;
-            BindSchemes();
+            catch (SqlException) { lblFormMessage.Text = "Unable to save the scheme. Check the fields and try again."; pnlSchemeModal.Visible = true; }
         }
 
-        protected void btnCloseModal_Click(object sender, EventArgs e)
-        {
-            pnlSchemeModal.Visible = false;
-            lblFormMessage.Text = "";
-        }
-
-        private void FillForm(Scheme scheme)
-        {
-            hfSchemeId.Value = scheme.Id.ToString();
-            txtSchemeName.Text = scheme.SchemeName;
-            ddlCategory.SelectedValue = scheme.Category;
-            txtDescription.Text = scheme.Description;
-            ddlStatus.SelectedValue = scheme.Status;
-            lblFormMessage.Text = "";
-        }
-
-        private void ClearForm()
-        {
-            hfSchemeId.Value = "";
-            txtSchemeName.Text = "";
-            ddlCategory.SelectedIndex = 0;
-            txtDescription.Text = "";
-            ddlStatus.SelectedValue = "Active";
-            lblFormMessage.Text = "";
-            btnSaveScheme.Visible = true;
-        }
-
-        private void SetReadOnly(bool readOnly)
-        {
-            txtSchemeName.ReadOnly = readOnly;
-            ddlCategory.Enabled = !readOnly;
-            txtDescription.ReadOnly = readOnly;
-            ddlStatus.Enabled = !readOnly;
-
-            rfvSchemeName.Enabled = !readOnly;
-            rfvCategory.Enabled = !readOnly;
-            rfvDescription.Enabled = !readOnly;
-        }
+        protected void btnCloseModal_Click(object sender, EventArgs e) { pnlSchemeModal.Visible = false; lblFormMessage.Text = ""; }
+        private void ClearForm() { hfSchemeId.Value = ""; txtSchemeName.Text = ""; ddlCategory.SelectedIndex = 0; txtDescription.Text = ""; ddlStatus.SelectedValue = "Active"; lblFormMessage.Text = ""; btnSaveScheme.Visible = true; }
+        private void SetReadOnly(bool value) { txtSchemeName.ReadOnly = value; ddlCategory.Enabled = !value; txtDescription.ReadOnly = value; ddlStatus.Enabled = !value; rfvSchemeName.Enabled = !value; rfvCategory.Enabled = !value; rfvDescription.Enabled = !value; }
     }
 }

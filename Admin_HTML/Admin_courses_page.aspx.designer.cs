@@ -13,6 +13,17 @@ namespace Empower_Her_1.Admin_HTML
 
     public partial class Admin_courses_page
     {
+        protected global::System.Web.UI.WebControls.Label lblMessage;
+        protected global::System.Web.UI.WebControls.Panel pnlCourseForm;
+        protected global::System.Web.UI.WebControls.Label lblCourseFormTitle;
+        protected global::System.Web.UI.WebControls.HiddenField hfCourseId;
+        protected global::System.Web.UI.WebControls.TextBox txtCourseTitle;
+        protected global::System.Web.UI.WebControls.TextBox txtCourseCategory;
+        protected global::System.Web.UI.WebControls.TextBox txtCourseDescription;
+        protected global::System.Web.UI.WebControls.DropDownList ddlCourseStatus;
+        protected global::System.Web.UI.WebControls.Label lblCourseFormMessage;
+        protected global::System.Web.UI.WebControls.Button btnSaveCourse;
+        protected global::System.Web.UI.WebControls.Button btnCancelCourse;
 
         /// <summary>
         /// btnAddCourse control.

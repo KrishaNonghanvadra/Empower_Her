@@ -59,9 +59,7 @@
                         Full Name
                     </label>
 
-                    <input
-                        type="text"
-                        value="Krisha patel" id="name" aria-orientation="vertical" />
+                    <asp:TextBox ID="txtName" runat="server" />
 
                 </div>
 
@@ -74,9 +72,7 @@
                         Email
                     </label>
 
-                    <input
-                        type="email"
-                        value="Krisha123@gmail.com" />
+                    <asp:TextBox ID="txtEmail" runat="server" TextMode="Email" />
 
                 </div>
 
@@ -89,9 +85,7 @@
                         Phone Number
                     </label>
 
-                    <input
-                        type="text"
-                        value="+91 8888897548" />
+                    <asp:TextBox ID="txtMobile" runat="server" />
 
                 </div>
 
@@ -104,9 +98,7 @@
                         Gender
                     </label>
 
-                    <input
-                        type="text"
-                        value="Female" />
+                    <asp:TextBox ID="txtGender" runat="server" />
 
                 </div>
 
@@ -127,9 +119,7 @@
                         Date Of Birth
                     </label>
 
-                    <input
-                        type="text"
-                        value="24/24/0098" />
+                    <asp:TextBox ID="txtDateOfBirth" runat="server" TextMode="Date" />
 
                 </div>
 
@@ -142,9 +132,7 @@
                         Village/ City
                     </label>
 
-                    <input
-                        type="text"
-                        value="Rajkot" />
+                    <asp:TextBox ID="txtCity" runat="server" />
 
                 </div>
 
@@ -157,9 +145,7 @@
                         State
                     </label>
 
-                    <input
-                        type="text"
-                        value="Gujarat" />
+                    <asp:TextBox ID="txtState" runat="server" />
 
                 </div>
 
@@ -172,9 +158,7 @@
                         Pincode
                     </label>
 
-                    <input
-                        type="text"
-                        value="364710" />
+                    <asp:TextBox ID="txtPincode" runat="server" />
 
                 </div>
 
@@ -194,14 +178,9 @@
                 </a>
 
 
-                <button
-                    type="button"
-                    class="save-btn"
-                    onclick="window.location.href='User_My_Profile.aspx';">
+                <asp:Button ID="btnSaveProfile" runat="server" Text="Save Changes" CssClass="save-btn" OnClick="btnSaveProfile_Click" />
 
-                    Save Changes
-
-                </button>
+                <asp:Label ID="lblProfileMessage" runat="server" EnableViewState="false" />
 
             </div>
 

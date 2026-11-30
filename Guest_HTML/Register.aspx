@@ -326,18 +326,23 @@
 
                 </div>
 
-
+                <asp:Label
+                    ID="lblRegisterMessage"
+                    runat="server"
+                    ForeColor="Red">
+                </asp:Label>
+                <br />
 
                 <!-- =========================
                      REGISTER BUTTON
                      ========================= -->
 
                 <asp:Button
-    ID="btnRegister"
-    runat="server"
-    Text="Register"
-    CssClass="register-button"
-    OnClick="btnRegister_Click" />
+                    ID="btnRegister"
+                    runat="server"
+                    Text="Register"
+                    CssClass="register-button"
+                    OnClick="btnRegister_Click" />
 
 
 

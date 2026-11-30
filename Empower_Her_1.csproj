@@ -99,6 +99,7 @@
     <Content Include="Guest_CSS\register_css.css" />
     <Content Include="Guest_CSS\Testimonials_css.css" />
     <Content Include="Guest_HTML\About_Us.aspx" />
+    <Content Include="Guest_HTML\Admin_Setup.aspx" />
     <Content Include="Guest_HTML\Contact_Us.aspx" />
     <Content Include="Guest_HTML\Features.aspx" />
     <Content Include="Guest_HTML\Government_Schemes.aspx" />
@@ -220,9 +221,18 @@
     <Compile Include="Admin_HTML\Admin_products_page.aspx.designer.cs">
       <DependentUpon>Admin_products_page.aspx</DependentUpon>
     </Compile>
+    <Compile Include="Database\DBConnction.cs" />
+    <Compile Include="Database\PasswordHasher.cs" />
     <Compile Include="Guest_HTML\About_Us.aspx.cs">
       <DependentUpon>About_Us.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Guest_HTML\Admin_Setup.aspx.cs">
+      <DependentUpon>Admin_Setup.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Guest_HTML\Admin_Setup.aspx.designer.cs">
+      <DependentUpon>Admin_Setup.aspx</DependentUpon>
     </Compile>
     <Compile Include="Guest_HTML\About_Us.aspx.designer.cs">
       <DependentUpon>About_Us.aspx</DependentUpon>

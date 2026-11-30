@@ -9,6 +9,9 @@
 
 <head runat="server">
 
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
     <title>EmpowerHer</title>
 
     <!-- Common Guest CSS -->
@@ -20,6 +23,8 @@
         ID="head"
         runat="server">
     </asp:ContentPlaceHolder>
+
+    <link href="../Guest_CSS/responsive.css?v=1" rel="stylesheet" />
 
 </head>
 

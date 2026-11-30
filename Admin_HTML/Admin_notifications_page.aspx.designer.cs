@@ -14,6 +14,10 @@ namespace Empower_Her_1.Admin_HTML
     public partial class Admin_notifications_page
     {
 
+        protected global::System.Web.UI.WebControls.Button btnOpenNotification;
+        protected global::System.Web.UI.WebControls.Panel pnlNotificationModal;
+        protected global::System.Web.UI.WebControls.Button btnCancelNotification;
+
         /// <summary>
         /// lblTitle control.
         /// </summary>

@@ -13,5 +13,13 @@ namespace Empower_Her_1.User_HTML
 
     public partial class User_home_page
     {
+        protected global::System.Web.UI.WebControls.Literal litUserName;
+        protected global::System.Web.UI.WebControls.Literal litEnrollments;
+        protected global::System.Web.UI.WebControls.Literal litProducts;
+        protected global::System.Web.UI.WebControls.Literal litSchemes;
+        protected global::System.Web.UI.WebControls.Literal litCourses;
+        protected global::System.Web.UI.WebControls.Literal litLatestCourse;
+        protected global::System.Web.UI.WebControls.Literal litLatestCourseDescription;
+        protected global::System.Web.UI.WebControls.Repeater rptRecentNotifications;
     }
 }

@@ -46,119 +46,16 @@
         <div class="notifications-list">
 
 
-            <!-- Notification 1 -->
-
-            <div class="notification-item">
-
-                <div class="notification-icon">
-                    ♧
-                </div>
-
-                <div class="notification-message">
-
-                    <p>
-                        Yor product "Handmade Bag" has been approved.
-                    </p>
-
-                </div>
-
-                <div class="notification-time">
-                    2 hours ago
-                </div>
-
-            </div>
-
-
-            <!-- Notification 2 -->
-
-            <div class="notification-item">
-
-                <div class="notification-icon">
-                    ♧
-                </div>
-
-                <div class="notification-message">
-
-                    <p>
-                        New government scheme "PM Mudra Loan" added.
-                    </p>
-
-                </div>
-
-                <div class="notification-time">
-                    1 days ago
-                </div>
-
-            </div>
-
-
-            <!-- Notification 3 -->
-
-            <div class="notification-item">
-
-                <div class="notification-icon">
-                    ♧
-                </div>
-
-                <div class="notification-message">
-
-                    <p>
-                        New course "Digital Marketing Basics" is now available.
-                    </p>
-
-                </div>
-
-                <div class="notification-time">
-                    2 days ago
-                </div>
-
-            </div>
-
-
-            <!-- Notification 4 -->
-
-            <div class="notification-item">
-
-                <div class="notification-icon">
-                    ♧
-                </div>
-
-                <div class="notification-message">
-
-                    <p>
-                        Embroidery Workshop on 20 May 2026.
-                    </p>
-
-                </div>
-
-                <div class="notification-time">
-                    3 days ago
-                </div>
-
-            </div>
-
-
-            <!-- Notification 5 -->
-
-            <div class="notification-item">
-
-                <div class="notification-icon">
-                    ♧
-                </div>
-
-                <div class="notification-message">
-
-                    <p>
-                        Your certificate for "Embroidery Basics" is ready.
-                    </p>
-
-                </div>
-
-                <div class="notification-time">
-                    5 days ago
-                </div>
-
-            </div>
+            <asp:Repeater ID="rptNotifications" runat="server">
+                <ItemTemplate>
+                    <div class="notification-item">
+                        <div class="notification-icon">♧</div>
+                        <div class="notification-message"><p><%#: Eval("Message") %></p></div>
+                        <div class="notification-time"><%#: Eval("CreatedOn", "{0:dd MMM yyyy}") %></div>
+                    </div>
+                </ItemTemplate>
+            </asp:Repeater>
+            <asp:Label ID="lblNotificationsMessage" runat="server" EnableViewState="false" />
 
 
         </div>

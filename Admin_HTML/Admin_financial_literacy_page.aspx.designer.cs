@@ -13,6 +13,17 @@ namespace Empower_Her_1.Admin_HTML
 
     public partial class Admin_financial_literacy_page
     {
+        protected global::System.Web.UI.WebControls.Label lblMessage;
+        protected global::System.Web.UI.WebControls.Panel pnlTopicForm;
+        protected global::System.Web.UI.WebControls.Label lblTopicFormTitle;
+        protected global::System.Web.UI.WebControls.HiddenField hfTopicId;
+        protected global::System.Web.UI.WebControls.TextBox txtTopicTitle;
+        protected global::System.Web.UI.WebControls.TextBox txtTopicCategory;
+        protected global::System.Web.UI.WebControls.TextBox txtTopicContent;
+        protected global::System.Web.UI.WebControls.DropDownList ddlTopicStatus;
+        protected global::System.Web.UI.WebControls.Label lblTopicFormMessage;
+        protected global::System.Web.UI.WebControls.Button btnSaveTopic;
+        protected global::System.Web.UI.WebControls.Button btnCancelTopic;
 
         /// <summary>
         /// btnAddTopic control.

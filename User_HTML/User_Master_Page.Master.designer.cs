@@ -33,6 +33,21 @@ namespace Empower_Her_1.User_HTML
         protected global::System.Web.UI.HtmlControls.HtmlForm form1;
 
         /// <summary>
+        /// lblUnreadNotificationCount control.
+        /// </summary>
+        protected global::System.Web.UI.WebControls.Label lblUnreadNotificationCount;
+
+        /// <summary>
+        /// lblHeaderInitial control.
+        /// </summary>
+        protected global::System.Web.UI.WebControls.Label lblHeaderInitial;
+
+        /// <summary>
+        /// lblHeaderUserName control.
+        /// </summary>
+        protected global::System.Web.UI.WebControls.Label lblHeaderUserName;
+
+        /// <summary>
         /// lnkDashboard control.
         /// </summary>
         /// <remarks>

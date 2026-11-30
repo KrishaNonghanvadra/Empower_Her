@@ -44,11 +44,11 @@
 
             <!-- PASSWORD FORM -->
 
-            <div class="password-card">
+            <div class="password-form">
 
                 <!-- CURRENT PASSWORD -->
 
-                <div class="password-group">
+                <div class="form-group">
 
                     <label for="<%= CP.ClientID %>">
                         Current Password
@@ -58,6 +58,7 @@
                         ID="CP"
                         runat="server"
                         TextMode="Password"
+                        CssClass="password-input"
                         placeholder="Enter current Password">
                     </asp:TextBox>
 
@@ -86,6 +87,7 @@
                         ID="Np"
                         runat="server"
                         TextMode="Password"
+                        CssClass="password-input"
                         placeholder="Enter your new password">
                     </asp:TextBox>
 
@@ -125,6 +127,7 @@
                         ID="Cnp"
                         runat="server"
                         TextMode="Password"
+                        CssClass="password-input"
                         placeholder="Confirm new password">
                     </asp:TextBox>
 

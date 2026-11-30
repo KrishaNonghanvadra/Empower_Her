@@ -10,7 +10,7 @@
     ContentPlaceHolderID="head"
     runat="server">
 
-    <link href="<%= ResolveUrl("~/Admin_CSS/admin_courses_page_css.css") %>"
+    <link href="<%= ResolveUrl("~/Admin_CSS/admin_courses_page_css.css") %>?v=2"
         rel="stylesheet" />
 
 </asp:Content>
@@ -47,8 +47,12 @@
             ID="txtSearch"
             runat="server"
             CssClass="course-search"
+            AutoPostBack="true"
+            OnTextChanged="txtSearch_TextChanged"
             placeholder="⌕  Search courses.....">
         </asp:TextBox>
+
+        <asp:Label ID="lblMessage" runat="server" EnableViewState="false" />
 
 
         <div class="course-table-wrapper">
@@ -137,6 +141,20 @@
             </asp:GridView>
 
         </div>
+
+        <asp:Panel ID="pnlCourseForm" runat="server" Visible="false" CssClass="modal-overlay">
+            <div class="modal-card">
+                <h3><asp:Label ID="lblCourseFormTitle" runat="server" Text="Add Course" /></h3>
+                <asp:HiddenField ID="hfCourseId" runat="server" />
+                <label>Title</label><asp:TextBox ID="txtCourseTitle" runat="server" CssClass="modal-input" MaxLength="200" />
+                <label>Category</label><asp:TextBox ID="txtCourseCategory" runat="server" CssClass="modal-input" MaxLength="100" />
+                <label>Description</label><asp:TextBox ID="txtCourseDescription" runat="server" CssClass="modal-input" TextMode="MultiLine" Rows="4" />
+                <label>Status</label><asp:DropDownList ID="ddlCourseStatus" runat="server" CssClass="modal-input"><asp:ListItem Text="Active" Value="Active" /><asp:ListItem Text="Inactive" Value="Inactive" /></asp:DropDownList>
+                <asp:Label ID="lblCourseFormMessage" runat="server" />
+                <asp:Button ID="btnSaveCourse" runat="server" Text="Save Course" OnClick="btnSaveCourse_Click" />
+                <asp:Button ID="btnCancelCourse" runat="server" Text="Cancel" CausesValidation="false" OnClick="btnCancelCourse_Click" />
+            </div>
+        </asp:Panel>
 
     </div>
 

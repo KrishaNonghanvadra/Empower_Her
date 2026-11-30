@@ -46,6 +46,19 @@
     margin: 0 auto;
 }
 
+.no-testimonials {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 28px 32px;
+    border: 1px solid #f0d5e2;
+    border-radius: 12px;
+    background: #fff;
+    color: #594858;
+    font-size: 16px;
+    line-height: 1.6;
+    text-align: center;
+}
+
 
 /* =========================
    TESTIMONIAL CARD

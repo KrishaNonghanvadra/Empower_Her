@@ -123,6 +123,16 @@ namespace Empower_Her_1.Admin_HTML
         protected global::System.Web.UI.WebControls.TextBox txtPrice;
 
         /// <summary>
+        /// imgProduct control.
+        /// </summary>
+        protected global::System.Web.UI.WebControls.Image imgProduct;
+
+        /// <summary>
+        /// fuProductImage control.
+        /// </summary>
+        protected global::System.Web.UI.WebControls.FileUpload fuProductImage;
+
+        /// <summary>
         /// txtSeller control.
         /// </summary>
         /// <remarks>

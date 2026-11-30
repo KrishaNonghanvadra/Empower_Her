@@ -1,5 +1,4 @@
-﻿
-<%@ Page Title="Products"
+﻿<%@ Page Title="Products"
     Language="C#"
     MasterPageFile="~/Admin_HTML/Admin_Master_Page.Master"
     AutoEventWireup="true"
@@ -7,7 +6,7 @@
     Inherits="Empower_Her_1.Admin_HTML.Admin_products_page" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
-    <link href="<%= ResolveUrl("~/Admin_CSS/admin_product_css.css") %>"
+    <link href="<%= ResolveUrl("~/Admin_CSS/admin_product_css.css") %>?v=3"
         rel="stylesheet" />
 </asp:Content>
 
@@ -58,71 +57,92 @@
 
         <div class="table-wrapper">
 
-            <asp:GridView ID="gvProducts" runat="server"
-                AutoGenerateColumns="false"
-                DataKeyNames="Id"
-                CssClass="product-table"
-                GridLines="None"
-                EmptyDataText="No products found."
-                OnRowCommand="gvProducts_RowCommand">
+            
+<asp:GridView
+    ID="gvProducts"
+    runat="server"
+    AutoGenerateColumns="False"
+    CssClass="product-table"
+    GridLines="None"
+    OnRowCommand="gvProducts_RowCommand">
 
-                <Columns>
+    <Columns>
 
-                    <asp:BoundField DataField="Id" HeaderText="id" />
+        <asp:BoundField
+            DataField="ProductId"
+            HeaderText="ID" />
 
-                    <asp:BoundField DataField="ProductName" HeaderText="Products" />
+        <asp:BoundField
+            DataField="ProductName"
+            HeaderText="Products" />
 
-                    <asp:BoundField DataField="Category" HeaderText="Category" />
+        <asp:TemplateField HeaderText="Image">
+            <ItemTemplate>
+                <asp:Image runat="server"
+                    CssClass="product-thumb"
+                    Width="64px"
+                    Height="56px"
+                    style="width:64px;height:56px;max-width:64px;max-height:56px;object-fit:cover;"
+                    AlternateText='<%# Eval("ProductName") %>'
+                    ImageUrl='<%# ResolveUrl(string.IsNullOrWhiteSpace(Convert.ToString(Eval("ImageUrl"))) ? "~/User_Images/no_image.svg" : Convert.ToString(Eval("ImageUrl"))) %>'
+                    onerror="this.onerror=null;this.src='../User_Images/no_image.svg';" />
+            </ItemTemplate>
+        </asp:TemplateField>
 
-                    <asp:BoundField DataField="Price" HeaderText="Price"
-                        DataFormatString="{0:0.##}" />
+        <asp:BoundField
+            DataField="Category"
+            HeaderText="Category" />
 
-                    <asp:BoundField DataField="Seller" HeaderText="Seller" />
+        <asp:BoundField
+            DataField="Price"
+            HeaderText="Price" />
 
-                    <asp:TemplateField HeaderText="Status">
-                        <ItemTemplate>
-                            <span class="status-active">
-                                <%# Eval("Status") %>
-                            </span>
-                        </ItemTemplate>
-                    </asp:TemplateField>
+        <asp:BoundField
+            DataField="SellerId"
+            HeaderText="Seller ID" />
 
-                    <asp:TemplateField HeaderText="Action">
-                        <ItemTemplate>
+        <asp:BoundField
+            DataField="Status"
+            HeaderText="Status" />
 
-                            <asp:LinkButton ID="btnView" runat="server"
-                                CssClass="action-btn view-btn"
-                                CommandName="ViewProduct"
-                                CommandArgument='<%# Eval("Id") %>'
-                                CausesValidation="false"
-                                ToolTip="View product">
-                                <i class="fa-solid fa-eye"></i>
-                            </asp:LinkButton>
+        <asp:TemplateField HeaderText="Action">
+            <ItemTemplate>
 
-                            <asp:LinkButton ID="btnEdit" runat="server"
-                                CssClass="action-btn edit-btn"
-                                CommandName="EditProduct"
-                                CommandArgument='<%# Eval("Id") %>'
-                                CausesValidation="false"
-                                ToolTip="Edit product">
-                                <i class="fa-solid fa-pen-to-square"></i>
-                            </asp:LinkButton>
+                <asp:LinkButton
+                    ID="btnView"
+                    runat="server"
+                    CommandName="ViewProduct"
+                    CommandArgument='<%# Eval("ProductId") %>'
+                    CausesValidation="false"
+                    CssClass="action-btn view-btn"
+                    Text="View" />
 
-                            <asp:LinkButton ID="btnDelete" runat="server"
-                                CssClass="action-btn delete-btn"
-                                CommandName="DeleteProduct"
-                                CommandArgument='<%# Eval("Id") %>'
-                                CausesValidation="false"
-                                ToolTip="Delete product"
-                                OnClientClick="return confirm('Are you sure you want to delete this product?');">
-                                <i class="fa-solid fa-trash"></i>
-                            </asp:LinkButton>
+                <asp:LinkButton
+                    ID="btnEdit"
+                    runat="server"
+                    CommandName="EditProduct"
+                    CommandArgument='<%# Eval("ProductId") %>'
+                    CausesValidation="false"
+                    CssClass="action-btn edit-btn"
+                    Text="Edit" />
 
-                        </ItemTemplate>
-                    </asp:TemplateField>
+                <asp:LinkButton
+                    ID="btnDelete"
+                    runat="server"
+                    CommandName="DeleteProduct"
+                    CommandArgument='<%# Eval("ProductId") %>'
+                    CausesValidation="false"
+                    CssClass="action-btn delete-btn"
+                    Text="Delete"
+                    OnClientClick="return confirm('Delete this product?');" />
 
-                </Columns>
-            </asp:GridView>
+            </ItemTemplate>
+        </asp:TemplateField>
+
+    </Columns>
+
+</asp:GridView>
+
 
         </div>
     </div>
@@ -193,7 +213,17 @@
             </div>
 
             <div class="form-field">
-                <label>Seller *</label>
+                <label>Product Image</label>
+                <asp:Image ID="imgProduct" runat="server"
+                    CssClass="product-image-preview"
+                    AlternateText="Current product image" />
+                <asp:FileUpload ID="fuProductImage" runat="server"
+                    CssClass="form-control" />
+                <small class="image-help">Optional. JPG, PNG, GIF or WEBP, up to 10 MB. Leave empty to keep the current image.</small>
+            </div>
+
+            <div class="form-field">
+                <label>Seller ID</label>
                 <asp:TextBox ID="txtSeller" runat="server"
                     CssClass="form-control" MaxLength="100" />
 
@@ -207,11 +237,11 @@
 
             <div class="form-field">
                 <label>Status</label>
-                <asp:DropDownList ID="ddlStatus" runat="server"
-                    CssClass="form-control">
-                    <asp:ListItem Text="Active" Value="Active" />
-                    <asp:ListItem Text="Pending" Value="Pending" />
-                    <asp:ListItem Text="Inactive" Value="Inactive" />
+                <asp:DropDownList ID="ddlStatus" runat="server">
+                    <asp:ListItem Value="Pending">Pending</asp:ListItem>
+                    <asp:ListItem Value="Approved">Approved</asp:ListItem>
+                    <asp:ListItem Value="Rejected">Rejected</asp:ListItem>
+                    <asp:ListItem Value="Inactive">Inactive</asp:ListItem>
                 </asp:DropDownList>
             </div>
 

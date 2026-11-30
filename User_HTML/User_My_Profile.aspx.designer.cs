@@ -13,5 +13,11 @@ namespace Empower_Her_1.User_HTML
 
     public partial class User_My_Profile
     {
+        protected global::System.Web.UI.WebControls.Literal litName;
+        protected global::System.Web.UI.WebControls.Literal litEmail;
+        protected global::System.Web.UI.WebControls.Literal litMobile;
+        protected global::System.Web.UI.WebControls.Literal litLocation;
+        protected global::System.Web.UI.WebControls.Literal litAbout;
+        protected global::System.Web.UI.WebControls.Literal litJoined;
     }
 }

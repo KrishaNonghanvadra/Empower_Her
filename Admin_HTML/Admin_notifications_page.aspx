@@ -10,7 +10,7 @@
     ContentPlaceHolderID="head"
     runat="server">
 
-    <link href="<%= ResolveUrl("~/Admin_CSS/admin_notifications_page_css.css") %>"
+    <link href="<%= ResolveUrl("~/Admin_CSS/admin_notifications_page_css.css") %>?v=3"
         rel="stylesheet" />
 
 </asp:Content>
@@ -32,10 +32,18 @@
 
             <p>send notification to all user</p>
 
+            <asp:Button ID="btnOpenNotification" runat="server"
+                Text="＋ New Notification"
+                CssClass="open-notification-btn"
+                CausesValidation="false"
+                OnClick="btnOpenNotification_Click" />
+
         </div>
 
+        <asp:Label ID="lblResult" runat="server" CssClass="notification-result" />
 
-        <div class="notification-content">
+        <asp:Panel ID="pnlNotificationModal" runat="server" CssClass="notification-modal-overlay" Visible="false">
+        <div class="notification-content notification-modal-card">
 
 
             <!-- LEFT FORM -->
@@ -152,10 +160,6 @@
                             Value="All Users">
                         </asp:ListItem>
 
-                        <asp:ListItem Text="Active Users"
-                            Value="Active Users">
-                        </asp:ListItem>
-
                         <asp:ListItem Text="Course Students"
                             Value="Course Students">
                         </asp:ListItem>
@@ -174,31 +178,18 @@
                     CssClass="send-notification-btn"
                     OnClick="btnSendNotification_Click" />
 
+                <asp:Button ID="btnCancelNotification" runat="server"
+                    Text="Cancel"
+                    CssClass="cancel-notification-btn"
+                    CausesValidation="false"
+                    OnClick="btnCancelNotification_Click" />
+
 
                 <!-- Message -->
 
-                <asp:Label
-                    ID="lblResult"
-                    runat="server"
-                    CssClass="notification-result">
-                </asp:Label>
-
-
             </div>
-
-
-            <!-- RIGHT ILLUSTRATION -->
-
-            <div class="notification-image">
-
-                <img
-                    src="../Admin_Images/notification.png"
-                    alt="Send Notification" />
-
-            </div>
-
-
         </div>
+        </asp:Panel>
 
     </div>
 

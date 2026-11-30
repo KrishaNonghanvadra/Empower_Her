@@ -1,4 +1,4 @@
-﻿<%@ Page Title="Login"
+<%@ Page Title="Login"
     Language="C#"
     MasterPageFile="~/Guest_HTML/Guest_Master_Page.Master"
     AutoEventWireup="true"
@@ -124,18 +124,26 @@
 
 
                 <asp:Button
-    ID="btnLogin"
-    runat="server"
-    Text="Login"
-    CssClass="login-button"
-    OnClick="btnLogin_Click" />
+                    ID="btnLogin"
+                    runat="server"
+                    Text="Login"
+                    CssClass="login-button"
+                    OnClick="btnLogin_Click" />
+
+
+                <asp:Label
+                    ID="lblLoginError"
+                    runat="server"
+                    ForeColor="Red"
+                    Visible="false">
+                </asp:Label>
+
 
 
                 <p class="register-text">
                     Don't have an account?
 
-                    <a href="Register.aspx">
-                        Register
+                    <a href="Register.aspx">Register
                     </a>
                 </p>
 

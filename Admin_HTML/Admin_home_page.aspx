@@ -35,37 +35,37 @@
 
             <div class="dashboard-card">
                 <h3>Total Users</h3>
-                <strong>1258</strong>
+                <strong><asp:Literal ID="litUsers" runat="server" /></strong>
             </div>
 
             <div class="dashboard-card">
                 <h3>Products</h3>
-                <strong>520</strong>
+                <strong><asp:Literal ID="litProducts" runat="server" /></strong>
             </div>
 
             <div class="dashboard-card">
                 <h3>Schemes</h3>
-                <strong>24</strong>
+                <strong><asp:Literal ID="litSchemes" runat="server" /></strong>
             </div>
 
             <div class="dashboard-card">
                 <h3>Courses</h3>
-                <strong>89</strong>
+                <strong><asp:Literal ID="litCourses" runat="server" /></strong>
             </div>
 
             <div class="dashboard-card">
                 <h3>Literacy</h3>
-                <strong>125</strong>
+                <strong><asp:Literal ID="litTopics" runat="server" /></strong>
             </div>
 
             <div class="dashboard-card">
                 <h3>Notifications</h3>
-                <strong>25</strong>
+                <strong><asp:Literal ID="litNotifications" runat="server" /></strong>
             </div>
 
             <div class="dashboard-card">
                 <h3>Testimonials</h3>
-                <strong>25</strong>
+                <strong><asp:Literal ID="litTestimonials" runat="server" /></strong>
             </div>
 
         </div>

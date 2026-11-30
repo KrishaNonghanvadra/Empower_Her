@@ -8,6 +8,9 @@
 <html>
 <head runat="server">
 
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
     <title>EmpowerHer</title>
 
     <!-- Header CSS -->
@@ -30,11 +33,14 @@
     <asp:ContentPlaceHolder ID="head" runat="server">
     </asp:ContentPlaceHolder>
 
+    <link href="<%= ResolveUrl("~/Admin_CSS/responsive.css?v=1") %>"
+          rel="stylesheet" />
+
 </head>
 
 <body>
 
-    <form id="form1" runat="server">
+    <form id="form1" runat="server" enctype="multipart/form-data">
 
         <!-- ================= HEADER ================= -->
 
@@ -156,7 +162,7 @@
                 
                 <!-- LOgout -->
 
-                <a href="../Guest_HTML/Login.aspx" class="sidebar-item">
+                <a href="../Guest_HTML/Logout.aspx" class="sidebar-item">
                      <i class="fa-solid fa-right-from-bracket"></i>
                      <span>Logout</span>
                 </a>
@@ -209,19 +215,19 @@
                         Quick Links
                     </h4>
 
-                    <a href="#">
+                    <a href="Admin_home_page.aspx">
                         Home
                     </a>
 
-                    <a href="#">
+                    <a href="Admin_courses_page.aspx">
                         Courses
                     </a>
 
-                    <a href="#">
+                    <a href="Admin_government_schemes_page.aspx">
                         Government Schemes
                     </a>
 
-                    <a href="#">
+                    <a href="Admin_financial_literacy_page.aspx">
                         Financial Literacy
                     </a>
 
@@ -236,21 +242,21 @@
                         Support
                     </h4>
 
-                    <a href="#">
+                    <a href="../Guest_HTML/Contact_Us.aspx">
                         Contact Us
                     </a>
 
-                    <a href="#">
+                    <a href="../Guest_HTML/Contact_Us.aspx">
                         Help
                     </a>
 
-                    <a href="#">
+                    <span>
                         Privacy Policy
-                    </a>
+                    </span>
 
-                    <a href="#">
+                    <span>
                         Terms & Conditions
-                    </a>
+                    </span>
 
                 </div>
 

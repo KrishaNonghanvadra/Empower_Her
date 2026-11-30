@@ -1,4 +1,4 @@
-﻿<%@ Page Title="My Products"
+<%@ Page Title="My Products"
     Language="C#"
     MasterPageFile="~/User_HTML/User_Master_Page.Master"
     AutoEventWireup="true"
@@ -20,131 +20,124 @@
 
     <div class="products-page">
 
+        <!-- PAGE HEADER -->
         <div class="products-header">
 
             <div>
                 <h1>My Products</h1>
-
-                <p>
-                    Showcase your handmade products to the world.
-                </p>
+                <p>Showcase your handmade products to the world.</p>
             </div>
 
             <a href="User_Add_Product.aspx" class="add-product-link">
-    + Add Product
-</a>
+                ＋ Add Product
+            </a>
 
         </div>
 
-
+        <!-- SEARCH BAR -->
         <div class="product-search">
-
-            <span class="search-icon">⌕</span>
-
-            <input type="text"
-                placeholder="Search products....." />
-
+            <span class="search-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+            </span>
+            <asp:TextBox
+                ID="txtSearch"
+                runat="server"
+                placeholder="Search products....."
+                AutoPostBack="true"
+                OnTextChanged="txtSearch_TextChanged"
+                CssClass="search-input" />
         </div>
 
+        <!-- STATUS / ERROR MESSAGES -->
+        <asp:Label ID="lblMessage" runat="server"
+            CssClass="page-message" />
 
+        <!-- NO-DATA MESSAGE -->
+        <asp:Panel ID="pnlNoProducts" runat="server" Visible="false">
+            <div class="no-products">
+                <p>You have not listed any products yet.</p>
+                <a href="User_Add_Product.aspx" class="add-product-link">
+                    ＋ Add Your First Product
+                </a>
+            </div>
+        </asp:Panel>
+
+        <!-- PRODUCTS GRID (Repeater) -->
         <div class="products-grid">
 
+            <asp:Repeater ID="rptProducts" runat="server"
+                OnItemCommand="rptProducts_ItemCommand">
 
-            <div class="product-card">
+                <ItemTemplate>
 
-                <img src="../User_Images/user_product1.png"
-                    alt="Handmade Bag" />
+                    <div class="product-card">
 
-                <div class="product-info">
+                        <!-- Product image -->
+                        <img src='<%# ResolveUrl(
+                            string.IsNullOrWhiteSpace(
+                                Eval("ImageUrl") as string)
+                            ? "~/User_Images/no_image.svg"
+                            : Eval("ImageUrl").ToString()) %>'
+                             alt='<%# Eval("ProductName") %>'
+                             onerror="this.src='../User_Images/no_image.svg'" />
 
-                    <h3>Handmade Bag</h3>
+                        <div class="product-info">
 
-                    <p>$350</p>
+                            <h3><%# Eval("ProductName") %></h3>
 
-                </div>
+                            <p class="product-category">
+                                <%# Eval("Category") %>
+                            </p>
 
-            </div>
+                            <p class="product-price">
+                                ₹<%# string.Format("{0:0.00}",
+                                    Eval("Price")) %>
+                            </p>
 
+                            <!-- Status badge -->
+                            <span class='status-badge status-<%#
+                                Eval("Status").ToString().ToLower() %>'>
+                                <%# Eval("Status") %>
+                            </span>
 
-            <div class="product-card">
+                        </div>
 
-                <img src="../User_Images/user_product2.png"
-                    alt="Embroidery Frame" />
+                        <!-- Action buttons -->
+                        <div class="product-actions">
 
-                <div class="product-info">
+                            <asp:LinkButton
+                                ID="btnEdit"
+                                runat="server"
+                                CommandName="EditProduct"
+                                CommandArgument='<%# Eval("ProductId") %>'
+                                CssClass="action-btn edit-btn"
+                                CausesValidation="false"
+                                ToolTip="Edit product">
+                                Edit
+                            </asp:LinkButton>
 
-                    <h3>Embroidery Frame</h3>
+                            <asp:LinkButton
+                                ID="btnDelete"
+                                runat="server"
+                                CommandName="DeleteProduct"
+                                CommandArgument='<%# Eval("ProductId") %>'
+                                CssClass="action-btn delete-btn"
+                                CausesValidation="false"
+                                ToolTip="Delete product"
+                                OnClientClick="return confirm('Delete this product?');">
+                                Delete
+                            </asp:LinkButton>
 
-                    <p>$350</p>
+                        </div>
 
-                </div>
+                    </div>
 
-            </div>
+                </ItemTemplate>
 
-
-            <div class="product-card">
-
-                <img src="../User_Images/user_product3.png"
-                    alt="Decorative Candle" />
-
-                <div class="product-info">
-
-                    <h3>Decorative Candle</h3>
-
-                    <p>$350</p>
-
-                </div>
-
-            </div>
-
-
-            <div class="product-card">
-
-                <img src="../User_Images/user_product4.png"
-                    alt="Crochet Basket" />
-
-                <div class="product-info">
-
-                    <h3>Crochet Basket</h3>
-
-                    <p>$350</p>
-
-                </div>
-
-            </div>
-
-
-            <div class="product-card">
-
-                <img src="../User_Images/user_product5.png"
-                    alt="Wall Hanging" />
-
-                <div class="product-info">
-
-                    <h3>Wall Hanging</h3>
-
-                    <p>$350</p>
-
-                </div>
-
-            </div>
-
-
-            <div class="product-card">
-
-                <img src="../User_Images/user_product6.png"
-                    alt="Jute Handbag" />
-
-                <div class="product-info">
-
-                    <h3>Jute Handbag</h3>
-
-                    <p>$350</p>
-
-                </div>
-
-            </div>
-
+            </asp:Repeater>
 
         </div>
 

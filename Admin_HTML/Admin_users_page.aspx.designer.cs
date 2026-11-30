@@ -157,6 +157,7 @@ namespace Empower_Her_1.Admin_HTML
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.TextBox txtPhone;
+        protected global::System.Web.UI.WebControls.TextBox txtInitialPassword;
 
         /// <summary>
         /// rfvPhone control.
